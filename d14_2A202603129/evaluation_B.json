@@ -1,0 +1,122 @@
+{
+  "source": "Lab correction_cost using saved tuned pred_B.json and freshly exported ref_B.json; official correction_cost, no inference rerun",
+  "frames": {
+    "s01f02": {
+      "gt": 25,
+      "pred": 24,
+      "match": 17,
+      "delete": 7,
+      "add": 8,
+      "edit": 2,
+      "cost": 11.1
+    },
+    "s01f20": {
+      "gt": 9,
+      "pred": 16,
+      "match": 8,
+      "delete": 8,
+      "add": 1,
+      "edit": 0,
+      "cost": 3.4
+    },
+    "s01f35": {
+      "gt": 6,
+      "pred": 12,
+      "match": 4,
+      "delete": 8,
+      "add": 2,
+      "edit": 1,
+      "cost": 4.9
+    },
+    "s02f12": {
+      "gt": 15,
+      "pred": 21,
+      "match": 14,
+      "delete": 7,
+      "add": 1,
+      "edit": 3,
+      "cost": 4.6
+    },
+    "s02f27": {
+      "gt": 9,
+      "pred": 16,
+      "match": 8,
+      "delete": 8,
+      "add": 1,
+      "edit": 0,
+      "cost": 3.4
+    },
+    "s02f45": {
+      "gt": 6,
+      "pred": 19,
+      "match": 5,
+      "delete": 14,
+      "add": 1,
+      "edit": 0,
+      "cost": 5.2
+    },
+    "s03f01": {
+      "gt": 12,
+      "pred": 14,
+      "match": 9,
+      "delete": 5,
+      "add": 3,
+      "edit": 2,
+      "cost": 5.5
+    },
+    "s03f42": {
+      "gt": 5,
+      "pred": 9,
+      "match": 4,
+      "delete": 5,
+      "add": 1,
+      "edit": 2,
+      "cost": 3.5
+    },
+    "s03f58": {
+      "gt": 9,
+      "pred": 17,
+      "match": 6,
+      "delete": 11,
+      "add": 3,
+      "edit": 2,
+      "cost": 7.3
+    },
+    "s04f04": {
+      "gt": 16,
+      "pred": 18,
+      "match": 10,
+      "delete": 8,
+      "add": 6,
+      "edit": 1,
+      "cost": 8.9
+    },
+    "s04f27": {
+      "gt": 15,
+      "pred": 17,
+      "match": 15,
+      "delete": 2,
+      "add": 0,
+      "edit": 0,
+      "cost": 0.6
+    },
+    "s04f55": {
+      "gt": 10,
+      "pred": 9,
+      "match": 8,
+      "delete": 1,
+      "add": 2,
+      "edit": 1,
+      "cost": 2.8
+    }
+  },
+  "total": {
+    "gt": 137,
+    "pred": 192,
+    "match": 108,
+    "delete": 84,
+    "add": 29,
+    "edit": 14,
+    "cost": 61.2
+  }
+}

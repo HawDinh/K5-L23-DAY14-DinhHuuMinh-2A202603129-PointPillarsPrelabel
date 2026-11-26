@@ -48,15 +48,33 @@ s05f44: cấu hình chọn {'score_thr': '0.2', 'min_points': '10'} → 12.5 (t�
 
 ## 4. Tập B
 
-Đã áp dụng `best_config.json` (`score_thr=0.4`, `min_points=5`) để tạo `pred_B.json`: 192 hộp trên đủ 12 frame. Đã nhập vào task `D14-2A202603129-B`, job 26 tại CVAT local. Đây là pre-label, chưa phải nhãn hoàn chỉnh.
-
-**Chờ rà đủ 12 frame, Save và xuất `ref_B.json` rồi mới đo và điền bảng.**
+Đã áp dụng `best_config.json` (`score_thr=0.4`, `min_points=5`) để tạo `pred_B.json`: 192 hộp trên đủ 12 frame. Bản đề xuất có AI hỗ trợ phân tích camera/LiDAR được nhập lên CVAT; học viên đã rà và Save, sau đó xuất `ref_B.json` từ task 27, job 26. Bản xuất có 138 hộp trên đủ 12 frame; hàm lab chỉ tính 137 hộp có tâm trong 50 m. Một Car ở s04f04 có tâm cách 60,78 m được giữ nguyên trong bản xuất nhưng bị loại khỏi phép đo theo quy tắc phạm vi.
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| Chưa đo | Chưa đo | Chưa đo | Chưa đo |
+| 84 | 29 | 14 | 61,2 |
 
-- Loại box tốn công sửa nhất ở tập B: chờ số đo sau khi sửa nhãn.
+Chi phí tính bằng hàm `correction_cost` của lab từ `pred_B.json` đã lưu và `ref_B.json` vừa xuất, không chạy lại model hay tune thêm trên B: `0,3 × 84 + 1,0 × 29 + 0,5 × 14 = 61,2`.
+
+| Frame | Nhãn trong 50 m | Xóa | Thêm | Sửa | Chi phí |
+|---|---:|---:|---:|---:|---:|
+| s01f02 | 25 | 7 | 8 | 2 | 11,1 |
+| s01f20 | 9 | 8 | 1 | 0 | 3,4 |
+| s01f35 | 6 | 8 | 2 | 1 | 4,9 |
+| s02f12 | 15 | 7 | 1 | 3 | 4,6 |
+| s02f27 | 9 | 8 | 1 | 0 | 3,4 |
+| s02f45 | 6 | 14 | 1 | 0 | 5,2 |
+| s03f01 | 12 | 5 | 3 | 2 | 5,5 |
+| s03f42 | 5 | 5 | 1 | 2 | 3,5 |
+| s03f58 | 9 | 11 | 3 | 2 | 7,3 |
+| s04f04 | 16 | 8 | 6 | 1 | 8,9 |
+| s04f27 | 15 | 2 | 0 | 0 | 0,6 |
+| s04f55 | 10 | 1 | 2 | 1 | 2,8 |
+
+- Xét từng thao tác, cần thêm 29 hộp đóng góp 29,0 điểm, nhiều hơn xóa (25,2 điểm) và sửa (7,0 điểm).
+- Theo lớp, 58 hộp Car cần xóa, 4 Car cần thêm và 11 Car cần sửa, tổng đóng góp 26,9 điểm. Pedestrian cần thêm 14 hộp và xóa 4 hộp, tương ứng 15,2 điểm. Đây là thống kê từ phép ghép hộp, không phải thời gian thao tác thực tế.
+- Số đo B không cho biết mức cải thiện so với cấu hình gốc trên B vì không có phép so sánh hai cấu hình trên cùng `ref_B` ở bước này. Không dùng B để chọn lại cấu hình.
+- Chi tiết có thể kiểm tra trong `d14_2A202603129/evaluation_B.json`. Nhãn ngoài phạm vi và các cảnh báo hình học được ghi nhận trong `B_review_summary.json`; không tự thay nhãn người dùng sau khi xác nhận Save.
 
 ## 5. Giới hạn
 
@@ -64,4 +82,4 @@ s05f44: cấu hình chọn {'score_thr': '0.2', 'min_points': '10'} → 12.5 (t�
 - Model học trên KITTI, chỉ có ba lớp gốc và nhìn phía trước; các lượt xoay dùng để phủ 360°. Truck/Bus không phải lớp đã học trực tiếp, nên vẫn cần kiểm camera và hình học khi sửa nhãn VF.
 - Chi phí `0,3·xóa + 1,0·thêm + 0,5·sửa` là chỉ số quy ước, không phải thời gian sửa thực đo được; giảm 8,84% chỉ số không có nghĩa tiết kiệm 8,84% số giờ.
 - Bản nhãn đề xuất A có AI hỗ trợ phân tích camera/LiDAR trước khi học viên rà và Save trên CVAT. Nhãn tham chiếu vẫn có thể sai; tự kiểm còn 4 cảnh báo hình học ở s03f22, vì vậy số đo không thay thế đánh giá chất lượng nhãn độc lập.
-- Chưa đánh giá kết quả B cho đến khi rà đủ 12 frame, Save và xuất `ref_B.json`.
+- Tập B cũng có nhãn đề xuất bằng AI trước khi học viên rà và Save. Còn 11 cảnh báo hình học tự động trên bản xuất B; chúng có thể do ít điểm, mặt nền hoặc vật bên cạnh, và không được coi là chứng nhận chất lượng. Không dùng nhãn Labels-VF của coach.

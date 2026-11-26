@@ -1,0 +1,643 @@
+{
+  "s01f02": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      22,
+      23
+    ],
+    "updates": {
+      "18": {
+        "label": "Truck",
+        "length": 5.3,
+        "height": 1.95,
+        "note": "White pickup is Truck; verify full rear bed."
+      }
+    },
+    "add": [
+      {
+        "clusters": [
+          5
+        ],
+        "label": "Cyclist",
+        "heading": 194,
+        "length": 2.2,
+        "width": 1.0,
+        "height": 1.85,
+        "note": "Occupied covered three-wheeler; replaces Car fragment #16."
+      },
+      {
+        "clusters": [
+          7
+        ],
+        "label": "Pedestrian",
+        "heading": 180,
+        "height": 1.8
+      },
+      {
+        "clusters": [
+          10
+        ],
+        "label": "Cyclist",
+        "heading": 180,
+        "height": 1.75,
+        "length": 1.9,
+        "width": 0.75,
+        "note": "Helmeted rider on occupied two-wheeler; corrected from pedestrian after camera inspection."
+      },
+      {
+        "clusters": [
+          32
+        ],
+        "label": "Truck",
+        "heading": 90,
+        "length": 6.5,
+        "width": 2.4,
+        "height": 3.1,
+        "note": "Box truck ahead, replaces Car fragments #9/#15; check far side."
+      },
+      {
+        "explicit": {
+          "label": "Bus",
+          "x": -31,
+          "y": 10.4,
+          "length": 11.3,
+          "width": 2.55,
+          "height": 3.3,
+          "heading": 0
+        },
+        "note": "Blue bus behind pickup; front observed, rear length inferred."
+      },
+      {
+        "clusters": [
+          38
+        ],
+        "label": "Pedestrian",
+        "heading": 90,
+        "split": {
+          "axis": 1,
+          "threshold": -11.5
+        },
+        "height": 1.75,
+        "note": "Two adjacent pedestrians on sidewalk; verify separation."
+      },
+      {
+        "clusters": [
+          41
+        ],
+        "label": "Pedestrian",
+        "heading": 90,
+        "height": 1.75,
+        "floor": -2.15
+      },
+      {
+        "clusters": [
+          44
+        ],
+        "label": "Pedestrian",
+        "heading": 0,
+        "filter": {
+          "axis": 0,
+          "max": 33.5
+        },
+        "height": 1.75,
+        "note": "Companion beside the pedestrian already labelled #17.",
+        "floor": -2.15
+      }
+    ],
+    "unresolved": [
+      "Occluded cars behind the nearby white sedan: verify depth and possible glass reflections.",
+      "Bus rear and truck far side inferred from partial visibility."
+    ]
+  },
+  "s01f20": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      10
+    ],
+    "updates": {},
+    "add": [
+      {
+        "explicit": {
+          "label": "Bus",
+          "x": 6.4,
+          "y": -15.9,
+          "length": 12.0,
+          "width": 2.65,
+          "height": 3.15,
+          "heading": 270
+        },
+        "note": "Full blue/white bus from cluster 5; replaces Car fragments on its body."
+      }
+    ],
+    "unresolved": [
+      "Remote van silhouettes behind foreground windows may be reflections; verify point support before retaining."
+    ]
+  },
+  "s01f35": {
+    "keep": [
+      1,
+      2,
+      3,
+      5,
+      12
+    ],
+    "updates": {},
+    "add": [
+      {
+        "clusters": [
+          6
+        ],
+        "label": "Truck",
+        "heading": 90,
+        "length": 5.6,
+        "width": 2.0,
+        "height": 2.65,
+        "note": "Advertising box truck behind shrubs, replaces Car #4."
+      },
+      {
+        "clusters": [
+          5
+        ],
+        "label": "Pedestrian",
+        "heading": 270,
+        "height": 1.8,
+        "note": "Person standing among parked two-wheelers; not the parked vehicles.",
+        "floor": -1.5
+      },
+      {
+        "clusters": [
+          8
+        ],
+        "label": "Cyclist",
+        "heading": 270,
+        "length": 1.9,
+        "width": 0.75,
+        "height": 1.75,
+        "note": "Seated bicycle rider, replaces original Pedestrian #9.",
+        "floor": -1.65
+      },
+      {
+        "clusters": [
+          24
+        ],
+        "label": "Cyclist",
+        "heading": 270,
+        "length": 1.9,
+        "width": 0.8,
+        "height": 1.75,
+        "note": "Occupied two-wheeler behind road furniture; check heading."
+      }
+    ],
+    "unresolved": [
+      "Far blue-shirt rider near cluster 44: no reliable isolated depth/box; inspect and add manually if in scope. Mixed returns excluded.",
+      "Confirm Car at the 50 m centre boundary."
+    ]
+  },
+  "s02f12": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      17,
+      19
+    ],
+    "updates": {
+      "1": {
+        "length": 4.7,
+        "note": "Mercedes rear visible; infer missing full length."
+      },
+      "5": {
+        "height": 1.8,
+        "note": "SUV roof height corrected."
+      },
+      "7": {
+        "length": 5.0,
+        "height": 2.15,
+        "note": "Green passenger-window van; check minibus versus cargo use."
+      }
+    },
+    "add": [
+      {
+        "clusters": [
+          47
+        ],
+        "label": "Cyclist",
+        "heading": 90,
+        "length": 1.9,
+        "width": 0.75,
+        "height": 1.75,
+        "note": "White-shirt bicycle rider missed behind brown-clothed rider."
+      }
+    ],
+    "unresolved": [
+      "Human-like figures at the themed storefront include Hulk/armoured/cloaked statues; do not label statues as pedestrians. Original Pedestrian #21 excluded on this basis.",
+      "Recheck occluded car depths and reflection fragments behind BMW/green van."
+    ]
+  },
+  "s02f27": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+    ],
+    "updates": {},
+    "add": [],
+    "unresolved": [
+      "Seated green-clothed person at bus stop: cluster 19 projects onto adjacent panel; excluded unreliable box. Locate person in 3D and add during review."
+    ]
+  },
+  "s02f45": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      9
+    ],
+    "updates": {},
+    "add": [
+      {
+        "clusters": [
+          56
+        ],
+        "label": "Pedestrian",
+        "heading": 0,
+        "height": 1.8,
+        "note": "Adult on side path accompanying smaller pedestrian already labelled."
+      }
+    ],
+    "unresolved": [
+      "Some distant people are partly hidden by poles; verify adult and child separation.",
+      "Far-side wooded area: do not turn tree trunks/bushes into vehicles solely from cluster dimensions."
+    ]
+  },
+  "s03f01": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12
+    ],
+    "updates": {
+      "3": {
+        "heading": 270,
+        "note": "Front of Infiniti behind ego is visible; check 180-degree heading ambiguity."
+      },
+      "4": {
+        "length": 4.75,
+        "note": "Mercedes full length inferred from visible rear."
+      },
+      "12": {
+        "label": "Truck",
+        "length": 4.7,
+        "width": 1.85,
+        "height": 2.15,
+        "note": "Opaque-panel advertising cargo van; verify cargo use."
+      }
+    },
+    "add": [
+      {
+        "clusters": [
+          13
+        ],
+        "label": "Truck",
+        "heading": 270,
+        "length": 5.6,
+        "width": 2.05,
+        "height": 2.65,
+        "note": "White delivery van behind traffic; verify cargo versus passenger classification."
+      },
+      {
+        "clusters": [
+          14,
+          16
+        ],
+        "label": "Truck",
+        "heading": 270,
+        "length": 4.9,
+        "width": 1.85,
+        "height": 2.2,
+        "note": "One small flatbed truck: visible rear bed and cab, replacing displaced Car #10."
+      },
+      {
+        "clusters": [
+          27
+        ],
+        "label": "Cyclist",
+        "heading": 270,
+        "length": 1.9,
+        "width": 0.75,
+        "height": 1.7,
+        "note": "Helmeted scooter rider ahead-right, missed by model."
+      }
+    ],
+    "unresolved": [
+      "Far people/riders beside construction fence are very sparse; verify if enough evidence to label.",
+      "Removed ghost-looking Car fragments whose projected boxes lay on the foreground Mercedes/van windows."
+    ]
+  },
+  "s03f42": {
+    "keep": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "updates": {
+      "2": {
+        "length": 4.6,
+        "note": "Full silver car length inferred."
+      },
+      "3": {
+        "length": 4.75,
+        "note": "Full Mercedes length inferred."
+      }
+    },
+    "add": [
+      {
+        "explicit": {
+          "label": "Car",
+          "x": -25.75,
+          "y": -5.6,
+          "length": 5.0,
+          "width": 1.9,
+          "height": 1.65,
+          "heading": 0,
+          "floor": -0.15
+        },
+        "note": "Merge visible front/rear fragments 21 and 33 into one parked car; check object separation and raised ground."
+      }
+    ],
+    "unresolved": [
+      "Raised parking cars: confirm inferred footprint and local floor against Side/Front; do not use road height at ego.",
+      "Cluster 18 projected onto vegetation; uncertain separate car excluded."
+    ]
+  },
+  "s03f58": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      13
+    ],
+    "updates": {
+      "3": {
+        "length": 4.75,
+        "note": "Mercedes full length inferred."
+      },
+      "5": {
+        "length": 4.4,
+        "height": 1.5,
+        "note": "Occluded vehicle ahead of white SUV; verify depth and that it is a distinct object."
+      }
+    },
+    "add": [
+      {
+        "explicit": {
+          "label": "Bus",
+          "x": 3.25,
+          "y": 21.8,
+          "length": 11.7,
+          "width": 2.65,
+          "height": 3.15,
+          "heading": 270,
+          "floor": -1.65
+        },
+        "note": "Red bus behind ego from long cluster 7; full side and front confirmed."
+      },
+      {
+        "explicit": {
+          "label": "Car",
+          "x": -23.8,
+          "y": -1.7,
+          "length": 4.6,
+          "width": 1.9,
+          "height": 1.6,
+          "heading": 0,
+          "floor": -0.15
+        },
+        "note": "Partly visible parked car, cluster 19; verify separation from next car."
+      },
+      {
+        "explicit": {
+          "label": "Car",
+          "x": -26.3,
+          "y": 5.2,
+          "length": 4.7,
+          "width": 1.9,
+          "height": 1.6,
+          "heading": 0,
+          "floor": -0.1
+        },
+        "note": "White car in other parking row, cluster 34; partly hidden by vegetation."
+      }
+    ],
+    "unresolved": [
+      "Parking area contains occluded car fragments at different ranges; inspect each proposed car for duplicates and raised ground.",
+      "Dropped boxes on vegetation and ghost-looking returns behind Mercedes.",
+      "Clusters 48/92 project onto same nearer white car; excluded duplicate-looking boxes pending independent depth evidence."
+    ]
+  },
+  "s04f04": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      14
+    ],
+    "updates": {
+      "12": {
+        "height": 2.0,
+        "length": 4.6,
+        "note": "Tall van; verify passenger versus cargo use."
+      }
+    },
+    "add": [
+      {
+        "clusters": [
+          12
+        ],
+        "label": "Pedestrian",
+        "heading": 0,
+        "height": 1.8,
+        "note": "Person near storefront, replacing wrong Cyclist #17."
+      },
+      {
+        "clusters": [
+          17
+        ],
+        "label": "Pedestrian",
+        "heading": 0,
+        "height": 1.85,
+        "note": "Separate neighbouring person; cluster also contains nearby fixtures, verify extent."
+      },
+      {
+        "clusters": [
+          45
+        ],
+        "label": "Pedestrian",
+        "heading": 90,
+        "height": 1.75
+      },
+      {
+        "clusters": [
+          47
+        ],
+        "label": "Pedestrian",
+        "heading": 90,
+        "height": 1.75
+      },
+      {
+        "clusters": [
+          50
+        ],
+        "label": "Pedestrian",
+        "heading": 90,
+        "height": 1.7
+      },
+      {
+        "clusters": [
+          62
+        ],
+        "label": "Pedestrian",
+        "heading": 90,
+        "height": 1.65,
+        "note": "Far smaller person on crossing; check depth and occlusion."
+      }
+    ],
+    "unresolved": [
+      "Glass/window returns appear behind nearby people/cars at farther ranges. Distant duplicate-looking groups 52/56 not added without confirmation.",
+      "Check whether the van is passenger transport or cargo; rear views are limited.",
+      "Original Car #10 excluded: box projected onto roadside shrubs/foreground car edge, without a confirmed separate vehicle."
+    ]
+  },
+  "s04f27": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16
+    ],
+    "updates": {},
+    "add": [
+      {
+        "clusters": [
+          36
+        ],
+        "label": "Car",
+        "heading": 90,
+        "length": 4.8,
+        "width": 1.95,
+        "height": 1.75,
+        "note": "Far vehicle in opposite traffic, missed by model. Separate from sign/pole returns."
+      }
+    ],
+    "unresolved": [
+      "Check front/back direction and full extent of far cars; close road barrier occludes lower surfaces."
+    ]
+  },
+  "s04f55": {
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "updates": {},
+    "add": [
+      {
+        "clusters": [
+          23
+        ],
+        "label": "Cyclist",
+        "heading": 90,
+        "length": 1.9,
+        "width": 0.75,
+        "height": 1.75,
+        "note": "Helmeted motorcyclist ahead-right in opposite traffic."
+      },
+      {
+        "explicit": {
+          "label": "Pedestrian",
+          "x": -14.1,
+          "y": 30.5,
+          "length": 0.65,
+          "width": 0.6,
+          "height": 1.8,
+          "heading": 0,
+          "floor": -1.6
+        },
+        "note": "Traffic officer in fluorescent vest beside construction wall. Sparse LiDAR; depth inferred from local wall/footpath, verify location."
+      }
+    ],
+    "unresolved": [
+      "White truck partly visible beyond construction wall: available points are sparse or beyond 50 m; original #9 excluded pending scope confirmation.",
+      "Traffic officer has sparse points; check camera projection and depth carefully."
+    ]
+  }
+}
