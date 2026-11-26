@@ -1,100 +1,69 @@
-TRẠNG THÁI: Người dùng đã xác nhận rà đủ B và Save. Đã xuất ref_B.json và đánh giá.
-Các hướng dẫn CHỜ RÀ bên dưới mô tả mốc đề xuất trước đó.
-
-NHÃN ĐỀ XUẤT B — CHỜ BẠN RÀ
+TẬP B — ĐÃ RÀ, SAVE VÀ XUẤT NHÃN THAM CHIẾU
 
 CVAT: http://localhost:8090/tasks/27/jobs/26
-Đã nhập 144 hộp trên đủ 12 frame; có AI hỗ trợ, chưa phải ref_B.
-Đã xuất lại và kiểm từng tọa độ/lớp/occluded; tập A không đổi.
-pred_B.json giữ nguyên 192 nhãn model; không retune trên B.
+Task: D14-2A202603129-B.
+Học viên đã xác nhận rà toàn bộ frame và Save trên CVAT.
+Nhãn tham chiếu được xuất sau xác nhận đó; bản xuất giữ nguyên nhãn đã lưu.
 
-CÁCH RÀ
-Tải lại trang CVAT. Kiểm toàn bộ frame 0–11.
-Top: tâm, dài/rộng, hướng. Side/Front: chiều cao, đáy và mặt đường cục bộ.
-Đối chiếu camera; xóa/thêm/tách/gộp/đổi lớp nếu cần. Dùng Shape, không dùng Track. Save.
-Mã s01f02-01... nằm trong note, không phải ID shape CVAT.
-Không cần note từng sửa nhỏ; báo frame + mã hộp nếu có trường hợp phân vân.
+TỔNG HỢP
+Pre-label model: 192 hộp trong pred_B.json.
+Đề xuất trước khi rà: 144 hộp trong proposed_B.json.
+Sau khi rà: 138 hộp, đủ 12 frame trong ref_B.json.
 
-SỐ HỘP VÀ ƯU TIÊN THEO FRAME
+CVAT frame 0: s01f02 — 25 hộp (4 Cyclist, 1 Truck, 1 Bus, 6 Pedestrian, 13 Car).
+CVAT frame 1: s01f20 — 9 hộp (7 Car, 1 Pedestrian, 1 Bus).
+CVAT frame 2: s01f35 — 6 hộp (1 Truck, 3 Car, 1 Cyclist, 1 Pedestrian).
+CVAT frame 3: s02f12 — 15 hộp (2 Cyclist, 13 Car).
+CVAT frame 4: s02f27 — 9 hộp (9 Car).
+CVAT frame 5: s02f45 — 6 hộp (4 Car, 2 Pedestrian).
+CVAT frame 6: s03f01 — 12 hộp (7 Car, 3 Truck, 2 Cyclist).
+CVAT frame 7: s03f42 — 5 hộp (5 Car).
+CVAT frame 8: s03f58 — 9 hộp (1 Cyclist, 7 Car, 1 Bus).
+CVAT frame 9: s04f04 — 17 hộp (6 Pedestrian, 11 Car).
+CVAT frame 10: s04f27 — 15 hộp (14 Car, 1 Cyclist).
+CVAT frame 11: s04f55 — 10 hộp (8 Car, 1 Pedestrian, 1 Cyclist).
 
-CVAT frame 0: s01f02 — 26 hộp
-  Occluded cars behind the nearby white sedan: verify depth and possible glass reflections.
-  Bus rear and truck far side inferred from partial visibility.
-  s01f02-03 (Car): 130 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
-  s01f02-18 (Cyclist): 113 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
-  s01f02-23 (Pedestrian): 27 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+KẾT QUẢ ĐO
+So với pred_B đã tune: xóa 84, thêm 29, sửa 14; chi phí 61,2.
+Hàm lab tính 137 hộp tham chiếu trong 50 m.
+Một Car ở s04f04 (chỉ số 3 trong bản xuất, không phải ID shape CVAT) có tâm cách 60,78 m, nằm ngoài phạm vi tính điểm.
+Không tự xóa hoặc chỉnh hộp này sau khi học viên xác nhận Save.
+Chi tiết: evaluation_B.json và B_review_summary.json.
 
-CVAT frame 1: s01f20 — 11 hộp
-  Remote van silhouettes behind foreground windows may be reflections; verify point support before retaining.
+NGUỒN VÀ LỊCH SỬ
+AI hỗ trợ phân tích camera/LiDAR và tạo nhãn đề xuất trước khi học viên rà.
+Học viên đã rà và sửa trên CVAT; ref là bản xuất sau bước rà này.
+proposed_B.json lưu mốc đề xuất trước khi rà. Các trường AI proposal / human review pending trong file đó mô tả trạng thái lịch sử tại thời điểm tạo, không phải trạng thái hiện tại của ref.
+Mã proposal trong note dùng để truy vết đề xuất ban đầu, không phải ID shape CVAT hay thứ tự trong ref.
+pred_B.json là đầu ra model gốc của bước tương ứng, giữ nguyên.
+Không dùng nhãn Labels-VF của coach.
 
-CVAT frame 2: s01f35 — 9 hộp
-  Far blue-shirt rider near cluster 44: no reliable isolated depth/box; inspect and add manually if in scope. Mixed returns excluded.
-  Confirm Car at the 50 m centre boundary.
-  s01f35-06 (Truck): đáy thấp hơn mặt đường 0.74 m (chìm?)
-  s01f35-09 (Cyclist): 38 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+KIỂM TRA HÌNH HỌC SAU KHI RÀ
+Còn 11 cảnh báo tự động. Đây là gợi ý kiểm tra, không tự chứng minh nhãn sai hoặc nhãn đúng.
+Ước lượng mặt nền có thể lẫn cây/vỉa hè; vật ít điểm cần đối chiếu camera.
+Các chỉ số dưới đây là thứ tự 1-based trong ref đã xuất, không phải mã proposal hay ID shape CVAT:
+s01f02 #4 (Pedestrian): 27 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s01f02 #7 (Car): 136 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s01f02 #20 (Cyclist): 117 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s01f35 #1 (Truck): đáy thấp hơn mặt đường 0.74 m (chìm?)
+s02f12 #5 (Car): 20 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s02f12 #15 (Car): 37 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s02f27 #5 (Car): 107 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s02f45 #4 (Pedestrian): đáy thấp hơn mặt đường 0.36 m (chìm?)
+s03f01 #12 (Cyclist): đáy cao hơn mặt đường 0.60 m (lơ lửng?)
+s03f58 #6 (Car): đáy thấp hơn mặt đường 0.34 m (chìm?)
+s04f55 #3 (Pedestrian): rất ít điểm (3)
 
-CVAT frame 3: s02f12 — 15 hộp
-  Human-like figures at the themed storefront include Hulk/armoured/cloaked statues; do not label statues as pedestrians. Original Pedestrian #21 excluded on this basis.
-  Recheck occluded car depths and reflection fragments behind BMW/green van.
-  s02f12-09 (Car): 20 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
-  s02f12-13 (Car): 36 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+FILE VÀ BẰNG CHỨ
+ref_B.json: nhãn tham chiếu sau khi học viên rà và Save.
+proposed_B.json: đề xuất lịch sử, không thay thế ref.
+out/review_B/user_review_changes.json: đối chiếu đề xuất và bản đã rà.
+out/review_B/user_review_checks.csv: kiểm tra hình học bản đã rà.
+out/review_B/<frame>/user-reviewed-overview.jpg: ảnh bản đã rà.
+out/review_B/cvat-user-reviewed-20261126.zip: bản xuất CVAT sau khi rà.
+Các đường dẫn out/ chỉ có ở máy local và được Git bỏ qua; file ref, báo cáo và ảnh compare đã được commit để chấm.
 
-CVAT frame 4: s02f27 — 8 hộp
-  Seated green-clothed person at bus stop: cluster 19 projects onto adjacent panel; excluded unreliable box. Locate person in 3D and add during review.
-  s02f27-05 (Car): 107 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
-
-CVAT frame 5: s02f45 — 6 hộp
-  Some distant people are partly hidden by poles; verify adult and child separation.
-  Far-side wooded area: do not turn tree trunks/bushes into vehicles solely from cluster dimensions.
-  s02f45-06 (Pedestrian): đáy thấp hơn mặt đường 0.36 m (chìm?)
-
-CVAT frame 6: s03f01 — 12 hộp
-  Far people/riders beside construction fence are very sparse; verify if enough evidence to label.
-  Removed ghost-looking Car fragments whose projected boxes lay on the foreground Mercedes/van windows.
-  s03f01-07 (Cyclist): đáy cao hơn mặt đường 0.60 m (lơ lửng?)
-
-CVAT frame 7: s03f42 — 5 hộp
-  Raised parking cars: confirm inferred footprint and local floor against Side/Front; do not use road height at ego.
-  Cluster 18 projected onto vegetation; uncertain separate car excluded.
-  s03f42-05 (Car): đáy thấp hơn mặt đường 0.25 m (chìm?)
-
-CVAT frame 8: s03f58 — 9 hộp
-  Parking area contains occluded car fragments at different ranges; inspect each proposed car for duplicates and raised ground.
-  Dropped boxes on vegetation and ghost-looking returns behind Mercedes.
-  Clusters 48/92 project onto same nearer white car; excluded duplicate-looking boxes pending independent depth evidence.
-  s03f58-09 (Car): đáy thấp hơn mặt đường 0.34 m (chìm?)
-
-CVAT frame 9: s04f04 — 17 hộp
-  Glass/window returns appear behind nearby people/cars at farther ranges. Distant duplicate-looking groups 52/56 not added without confirmation.
-  Check whether the van is passenger transport or cargo; rear views are limited.
-  Original Car #10 excluded: box projected onto roadside shrubs/foreground car edge, without a confirmed separate vehicle.
-
-CVAT frame 10: s04f27 — 16 hộp
-  Check front/back direction and full extent of far cars; close road barrier occludes lower surfaces.
-
-CVAT frame 11: s04f55 — 10 hộp
-  White truck partly visible beyond construction wall: available points are sparse or beyond 50 m; original #9 excluded pending scope confirmation.
-  Traffic officer has sparse points; check camera projection and depth carefully.
-  s04f55-10 (Pedestrian): rất ít điểm (3)
-
-ĐẶC BIỆT
-s01f02: kiểm đuôi Bus, mặt xa Truck, nhóm người qua đường và xe bị che.
-s01f35: rider xa có cụm lẫn; kiểm bổ sung nếu xác nhận vị trí.
-s02f27: người ngồi áo xanh ở trạm xe buýt; box bám bảng cạnh người đã bị loại, cần định vị lại.
-s03f01: kiểm van chở khách/hàng và đáy Cyclist cạnh hàng rào.
-s03f42/s03f58: xe đỗ sau cây, kiểm vật riêng biệt và phản xạ; không coi từng cụm là một xe.
-s04f04: kiểm tách từng người trong nhóm xa.
-s04f55-10: cảnh sát áo phản quang chỉ có 3 điểm; độ sâu suy từ camera/vỉa hè, cần kiểm kỹ.
-
-FILE
-proposed_B.json: bản đề xuất và lý do từng hộp.
-B_review_selections.json: quyết định giữ/xóa/thêm cụm.
-out/B-before-proposals.zip: sao lưu trước nhập.
-out/review_B/cvat-proposals-roundtrip.zip: xuất lại sau nhập.
-out/review_B/proposal_checks.csv: cảnh báo hình học (có thể lẫn nền/cây).
-out/review_B/<frame>/proposed-overview.jpg: toàn cảnh.
-out/review_B/proposed/<frame>/boxes-*.jpg: ảnh từng hộp.
-
-SAU KHI RÀ
-Save trên CVAT và báo đã rà xong B, rồi mới xuất ref_B, đánh giá và hoàn tất báo cáo.
-Không đổi tên proposed_B.json thành ref_B.json.
+TRẠNG THÁI NỘP
+Đã xuất nhãn, đo công sửa và cập nhật báo cáo.
+Nộp link commit có SHA trên LMS. Nếu cập nhật bài, dùng SHA sau lần push mới nhất.
+Nếu sửa thêm trên CVAT, cần Save, xuất lại ref, tính lại số đo và cập nhật bài trước khi dùng commit mới.

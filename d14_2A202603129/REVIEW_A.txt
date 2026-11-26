@@ -1,56 +1,52 @@
-BẢN NHÃN ĐỀ XUẤT A — CHỜ HỌC VIÊN RÀ
+TẬP A — ĐÃ RÀ, SAVE VÀ XUẤT NHÃN THAM CHIẾU
 
 CVAT: http://localhost:8090/tasks/26/jobs/25
-Task: D14-2A202603129-A. 3 frame theo thứ tự:
-0: s02f02 — 10 hộp (8 Car, 1 Bus, 1 Cyclist)
-1: s03f22 — 25 hộp (17 Car, 7 Pedestrian, 1 Cyclist)
-2: s05f44 — 22 hộp (14 Car, 4 Truck, 2 Cyclist, 2 Pedestrian)
-Tổng: 57 hộp đề xuất. Đây không phải nhãn đã được người kiểm hay kết quả chấm.
+Task: D14-2A202603129-A.
+Học viên đã xác nhận rà toàn bộ frame và Save trên CVAT.
+Nhãn tham chiếu được xuất sau xác nhận đó; bản xuất giữ nguyên nhãn đã lưu.
 
-Mỗi hộp có thuộc tính note bắt đầu bằng AI PROPOSAL và mã như s03f22-17.
-Các số dưới đây là số đề xuất trong note, không phải ID đối tượng toàn job của CVAT.
-File proposed_A.json là bản nháp có thông tin nguồn và lý do sửa từng hộp.
-pred_A.json là đầu ra model ban đầu, đã giữ nguyên.
+TỔNG HỢP
+Pre-label model: 81 hộp trong pred_A.json.
+Đề xuất trước khi rà: 57 hộp trong proposed_A.json.
+Sau khi rà: 57 hộp, đủ 3 frame trong ref_A.json.
 
-CÁCH RÀ
-Mở job, tải lại trang nếu đang mở từ trước khi nhập. Kiểm toàn bộ 3 frame.
-Top: tâm, dài/rộng, hướng. Side/Front: chiều cao, đáy và mặt đường cục bộ.
-Đối chiếu ảnh camera để xác nhận lớp và đầu/đuôi. Thêm/xóa/chỉnh khi cần.
-Thêm bằng Shape, không dùng Track. Bấm Save sau khi sửa.
+CVAT frame 0: s02f02 — 10 hộp (8 Car, 1 Bus, 1 Cyclist).
+CVAT frame 1: s03f22 — 25 hộp (17 Car, 7 Pedestrian, 1 Cyclist).
+CVAT frame 2: s05f44 — 22 hộp (14 Car, 4 Truck, 2 Cyclist, 2 Pedestrian).
 
-CÁC ĐIỂM CẦN ƯU TIÊN
-s02f02-09: Bus đỏ sát xe; mặt xa/đỉnh và một phần chiều dài được suy luận.
-s02f02-10: Car xa, tâm gần 50 m, bị Mercedes phía trước che. Kiểm phạm vi và vật riêng biệt.
-s02f02-06: xe bị bus che; kiểm độ sâu và khả năng trùng/phản xạ với xe phía xa.
-s02f02-07: Cyclist; kiểm hướng trước/sau.
-Ngoài ra rà người/rider xa bên phải của Cyclist; rất ít điểm, chưa thêm khi thiếu cơ sở.
+KẾT QUẢ ĐO
+Cấu hình gốc: xóa 44, thêm 20, sửa 6; chi phí 36,2.
+Sweep 15 cấu hình; chọn score_thr=0.4, min_points=5.
+Cấu hình chọn: xóa 20, thêm 24, sửa 6; chi phí 33,0.
+Mục dự đoán 5b đã commit trước sweep; không sửa lại theo kết quả.
 
-s03f22-01: kiểm đáy xe van đối diện. QA báo thấp hơn ước lượng xung quanh 0,64 m;
-ước lượng có thể lẫn hàng cây/đất cao nên không tự nâng hộp chỉ để xóa cảnh báo.
-s03f22-17: SUV bạc bổ sung; QA còn điểm sát mép, kiểm độ rộng và vật bên cạnh.
-s03f22-18: SUV bị che, mặt đường khu vực cao hơn đường chính; kiểm đáy và chiều cao.
-s03f22-24,25: nhóm người xa cạnh xe hai bánh; phân biệt người đứng với người ngồi xe.
-Hai hộp này còn cảnh báo điểm sát mép, cần chỉnh hoặc xóa nếu không xác nhận được.
-Rà nhóm scooter quanh x=-17,y=-6,5: chỉ thêm Cyclist nếu xác nhận có người trên xe.
-Các ô tô đỗ xa, bị che có phần thân suy luận, cần kiểm riêng từng xe.
+NGUỒN VÀ LỊCH SỬ
+AI hỗ trợ phân tích camera/LiDAR và tạo nhãn đề xuất trước khi học viên rà.
+Học viên đã rà và sửa trên CVAT; ref là bản xuất sau bước rà này.
+proposed_A.json lưu mốc đề xuất trước khi rà. Các trường AI proposal / human review pending trong file đó mô tả trạng thái lịch sử tại thời điểm tạo, không phải trạng thái hiện tại của ref.
+Mã proposal trong note dùng để truy vết đề xuất ban đầu, không phải ID shape CVAT hay thứ tự trong ref.
+pred_A.json là đầu ra model gốc của bước tương ứng, giữ nguyên.
+Không dùng nhãn Labels-VF của coach.
 
-s05f44-11: Truck đỏ xa sau xe van, bị che. Kiểm lớp, độ sâu, tâm còn trong 50 m hay không.
-s05f44-14,15: hai xe van; xác nhận van chở người (Car) hay chở hàng (Truck).
-s05f44-16,17,18: ba Truck xanh, đặc biệt phần đuôi/chiều dài suy luận.
-s05f44-19,20: hai Cyclist, kiểm từng xe và người, hướng và phạm vi hộp.
-s05f44-21,22: Pedestrian xa, kiểm chân, đầu và mặt đường vỉa hè.
-Rà người bị cột che ở vỉa hè phía xa và phương tiện quanh ranh giới 50 m.
+KIỂM TRA HÌNH HỌC SAU KHI RÀ
+Còn 4 cảnh báo tự động. Đây là gợi ý kiểm tra, không tự chứng minh nhãn sai hoặc nhãn đúng.
+Ước lượng mặt nền có thể lẫn cây/vỉa hè; vật ít điểm cần đối chiếu camera.
+Các chỉ số dưới đây là thứ tự 1-based trong ref đã xuất, không phải mã proposal hay ID shape CVAT:
+s03f22 #4 (Car): 95 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s03f22 #10 (Pedestrian): 10 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s03f22 #11 (Pedestrian): 11 điểm sát ngay ngoài mép (quá chật, hay vật bên cạnh?)
+s03f22 #23 (Car): đáy thấp hơn mặt đường 0.64 m (chìm?)
 
-BẰNG CHỨ VÀ KHÔI PHỤC
-Ảnh toàn cảnh: out/review_A/<frame>/proposed-overview.jpg
-Ảnh phóng hộp: out/review_A/proposed/<frame>/boxes-*.jpg
-Kiểm tra hình học: out/review_A/proposal_checks.csv (4 hộp có cảnh báo tự động)
-Nhật ký thay đổi: out/review_A/proposal_changes.json
-Nhãn trước khi nhập: out/review_A/cvat-before-proposals.zip
-Gói đề xuất: out/review_A/D14-2A202603129-A-proposed.zip
-Nhập qua importer Datumaro 3D của CVAT; đã thử trong transaction và kiểm rollback.
+FILE VÀ BẰNG CHỨ
+ref_A.json: nhãn tham chiếu sau khi học viên rà và Save.
+proposed_A.json: đề xuất lịch sử, không thay thế ref.
+out/review_A/user_review_changes.json: đối chiếu đề xuất và bản đã rà.
+out/review_A/user_review_checks.csv: kiểm tra hình học bản đã rà.
+out/review_A/<frame>/user-reviewed-overview.jpg: ảnh bản đã rà.
+out/review_A/cvat-user-reviewed-20261126.zip: bản xuất CVAT sau khi rà.
+Các đường dẫn out/ chỉ có ở máy local và được Git bỏ qua; file ref, báo cáo và ảnh compare đã được commit để chấm.
 
-SAU KHI RÀ
-Save trên CVAT rồi mới xuất ref_A bằng script lab. Không đổi tên proposed_A.json
-thành ref_A.json. Không chạy sweep trước khi hoàn thành mốc dự đoán 5b.
-Đây là nhãn có AI hỗ trợ; mô tả đúng cách tạo và việc bạn đã rà trong báo cáo.
+TRẠNG THÁI NỘP
+Đã xuất nhãn, đo công sửa và cập nhật báo cáo.
+Nộp link commit có SHA trên LMS. Nếu cập nhật bài, dùng SHA sau lần push mới nhất.
+Nếu sửa thêm trên CVAT, cần Save, xuất lại ref, tính lại số đo và cập nhật bài trước khi dùng commit mới.
