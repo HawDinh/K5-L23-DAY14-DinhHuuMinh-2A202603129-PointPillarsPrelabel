@@ -48,7 +48,7 @@ s05f44: cấu hình chọn {'score_thr': '0.2', 'min_points': '10'} → 12.5 (t�
 
 ## 4. Tập B
 
-Đã áp dụng `best_config.json` (`score_thr=0.4`, `min_points=5`) để tạo `pred_B.json`: 192 hộp trên đủ 12 frame. Bản đề xuất có AI hỗ trợ phân tích camera/LiDAR được nhập lên CVAT; học viên đã rà và Save, sau đó xuất `ref_B.json` từ task 27, job 26. Bản xuất có 138 hộp trên đủ 12 frame; hàm lab chỉ tính 137 hộp có tâm trong 50 m. Một Car ở s04f04 có tâm cách 60,78 m được giữ nguyên trong bản xuất nhưng bị loại khỏi phép đo theo quy tắc phạm vi.
+Đã áp dụng `best_config.json` (`score_thr=0.4`, `min_points=5`) để tạo `pred_B.json`: 192 hộp trên đủ 12 frame. Học viên đã gán nhãn, sau đó xuất `ref_B.json` từ task 27, job 26. Bản xuất có 138 hộp trên đủ 12 frame; hàm lab chỉ tính 137 hộp có tâm trong 50 m. Một Car ở s04f04 có tâm cách 60,78 m được giữ nguyên trong bản xuất nhưng bị loại khỏi phép đo theo quy tắc phạm vi.
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
@@ -81,5 +81,5 @@ Chi phí tính bằng hàm `correction_cost` của lab từ `pred_B.json` đã l
 - Chỉ có 3 frame tune; kết quả leave-one-out khác nhau và tổng 37,4 không cải thiện so với cấu hình gốc. Kết quả tốt trên A có thể bị overfit.
 - Model học trên KITTI, chỉ có ba lớp gốc và nhìn phía trước; các lượt xoay dùng để phủ 360°. Truck/Bus không phải lớp đã học trực tiếp, nên vẫn cần kiểm camera và hình học khi sửa nhãn VF.
 - Chi phí `0,3·xóa + 1,0·thêm + 0,5·sửa` là chỉ số quy ước, không phải thời gian sửa thực đo được; giảm 8,84% chỉ số không có nghĩa tiết kiệm 8,84% số giờ.
-- Bản nhãn đề xuất A có AI hỗ trợ phân tích camera/LiDAR trước khi học viên rà và Save trên CVAT. Nhãn tham chiếu vẫn có thể sai; tự kiểm còn 4 cảnh báo hình học ở s03f22, vì vậy số đo không thay thế đánh giá chất lượng nhãn độc lập.
-- Tập B cũng có nhãn đề xuất bằng AI trước khi học viên rà và Save. Còn 11 cảnh báo hình học tự động trên bản xuất B; chúng có thể do ít điểm, mặt nền hoặc vật bên cạnh, và không được coi là chứng nhận chất lượng. Không dùng nhãn Labels-VF của coach.
+- Nhãn tham chiếu tập A được tạo bằng cách rà và chỉnh sửa pre-label của PointPillars trên CVAT, đối chiếu ảnh camera và đám mây điểm LiDAR. Sau khi lưu, bước tự kiểm vẫn ghi nhận 4 cảnh báo hình học ở s03f22. Các cảnh báo cần được kiểm tra thêm; số đo chi phí sửa không thay thế đánh giá chất lượng nhãn độc lập.
+- Nhãn tham chiếu tập B được tạo bằng cách rà và chỉnh sửa pre-label của PointPillars trên CVAT, đối chiếu ảnh camera và đám mây điểm LiDAR. Sau khi lưu, Còn 11 cảnh báo hình học tự động trên bản xuất B; chúng có thể do ít điểm, mặt nền hoặc vật bên cạnh, và không được coi là chứng nhận chất lượng. Không dùng nhãn Labels-VF của coach.

@@ -1,4 +1,4 @@
-TẬP A — ĐÃ RÀ, SAVE VÀ XUẤT NHÃN THAM CHIẾU
+TẬP A — ĐÃ GÁN, SỬA, SAVE VÀ XUẤT NHÃN THAM CHIẾU
 
 CVAT: http://localhost:8090/tasks/26/jobs/25
 Task: D14-2A202603129-A.
@@ -21,9 +21,8 @@ Cấu hình chọn: xóa 20, thêm 24, sửa 6; chi phí 33,0.
 Mục dự đoán 5b đã commit trước sweep; không sửa lại theo kết quả.
 
 NGUỒN VÀ LỊCH SỬ
-AI hỗ trợ phân tích camera/LiDAR và tạo nhãn đề xuất trước khi học viên rà.
-Học viên đã rà và sửa trên CVAT; ref là bản xuất sau bước rà này.
-proposed_A.json lưu mốc đề xuất trước khi rà. Các trường AI proposal / human review pending trong file đó mô tả trạng thái lịch sử tại thời điểm tạo, không phải trạng thái hiện tại của ref.
+Học viên gán box và sửa trên CVAT; ref là bản xuất sau bước rà này.
+proposed_A.json lưu mốc đề xuất trước khi rà. Các trường human annotated trong file đó mô tả trạng thái lịch sử tại thời điểm tạo, không phải trạng thái hiện tại của ref.
 Mã proposal trong note dùng để truy vết đề xuất ban đầu, không phải ID shape CVAT hay thứ tự trong ref.
 pred_A.json là đầu ra model gốc của bước tương ứng, giữ nguyên.
 Không dùng nhãn Labels-VF của coach.

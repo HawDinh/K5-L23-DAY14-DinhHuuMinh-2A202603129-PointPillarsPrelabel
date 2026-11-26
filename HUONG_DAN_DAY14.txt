@@ -1,0 +1,90 @@
+TRẠNG THÁI HIỆN TẠI: Đã hoàn tất rà và Save cả A/B, xuất ref_A/ref_B, đánh giá và cập nhật báo cáo.
+Repo: https://github.com/HawDinh/K5-L23-DAY14-DinhHuuMinh-2A202603129-PointPillarsPrelabel
+Các bước bên dưới là hướng dẫn quy trình để tra cứu khi cần chạy lại; không phải danh sách công việc còn chờ.
+Chi tiết trạng thái cuối: d14_2A202603129/REVIEW_A.txt và REVIEW_B.txt.
+
+HƯỚNG DẪN DAY14 - Đinh Hữu Minh - 2A202603129
+
+Chạy từng bước trong PowerShell, không dán chạy toàn bộ file.
+SEED đã được dùng để sinh frame; không sửa frames_A.txt và frames_B.txt.
+Tập A: s02f02, s03f22, s05f44. Tập B: 12 frame trong frames_B.txt.
+seed_tag: 393590736f.
+
+0. MỖI KHI MỞ POWERSHELL MỚI
+cd 'C:\VinUni\lab14\K5-L23-Day14-DinhHuuMinh-2A202603129-PointPillars-Prelabel'
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+. .\start-day14.ps1
+$CvatUser = Read-Host 'Tên đăng nhập CVAT của bạn'
+
+Chú ý dấu chấm và khoảng trắng trước .\start-day14.ps1 để giữ biến trong terminal.
+CVAT máy này: http://localhost:8090 (khác cổng ví dụ 8080 trong README).
+Mật khẩu được hỏi trong terminal khi dùng CVAT, không ghi vào file.
+
+1. KIỂM TRA CÀI ĐẶT
+python scripts/pp_selftest.py --data "$DataVF"
+Kết quả cần có: TẤT CẢ OK.
+
+2. PHẦN MẪU: 6 FRAME CHUNG
+python scripts/pp_prelabel.py --data "$DataVF" --frames demo/frames_lec.txt --out out/lec.json --plot out/lec_png
+python scripts/pp_prelabel.py --data "$DataVF" --frames demo/frames_lec.txt --set score_thr=0.4 --set min_points=5 --out out/lec_filtered.json --plot out/lec_filtered_png
+So cùng frame trong 2 thư mục ảnh: hộp nào bị lọc, vật thật nào bị sót?
+
+3. PRE-LABEL TẬP A
+python scripts/pp_prelabel.py --data "$DataVF" --frames d14_2A202603129/frames_A.txt --out d14_2A202603129/pred_A.json --plot d14_2A202603129/png_A
+Nếu file và ảnh đã được tạo, xem kết quả trước khi chạy lại.
+
+4. ĐƯA A LÊN CVAT VÀ SỬA TAY
+python scripts/vf_cvat.py prelabel --student "$Student" --task A --data "$DataVF" --boxes d14_2A202603129/pred_A.json --host "$CvatHost" --user "$CvatUser"
+Mở http://localhost:8090, chọn task D14-2A202603129-A, mở job.
+Rà đủ 3 frame. Chỉ xét vật có tâm trong 50 m.
+- Top: sửa tâm, dài/rộng và hướng; Side/Front: sửa cao và đáy sát đường.
+- Kiểm camera để xác nhận lớp, đầu/đuôi. Xóa hộp thừa/trùng, thêm vật sót.
+- Thêm bằng Shape; không chọn Track. Giữ đúng 5 lớp của lab.
+- Bán tải là Truck; xe hai bánh có người là Cyclist (gồm xe và người).
+- Bấm Save. Xem chi tiết docs/GUIDELINE.md.
+Không dùng --replace: tùy chọn đó xóa task và nhãn đã sửa.
+
+5. XUẤT NHÃN A VÀ ĐO CẤU HÌNH GỐC
+python scripts/vf_cvat.py reference --student "$Student" --task A --host "$CvatHost" --user "$CvatUser"
+Chỉ tiếp tục khi xuất thành công, có ref_A.json.
+python scripts/pp_prelabel.py --data "$DataVF" --frames d14_2A202603129/frames_A.txt --gt d14_2A202603129/ref_A.json
+Ghi số xóa/thêm/sửa và chi phí gốc vào mục 2 báo cáo.
+
+5b. TỰ VIẾT DỰ ĐOÁN, COMMIT VÀ PUSH TRƯỚC SWEEP
+Mở report/individual/2A202603129_DinhHuuMinh.md.
+Tự viết mục 1 dựa vào ảnh tập A: tham số bạn đoán giảm công sửa và lý do.
+Theo RULES.md, AI chỉ hỗ trợ lệnh/giải thích, không viết dự đoán và kết luận thay bạn.
+git add report/individual/2A202603129_DinhHuuMinh.md
+git commit -m '5b: du doan'
+git push -u origin main
+Kiểm commit xuất hiện trên GitHub rồi mới chạy sweep.
+Đối chiếu tên repo yêu cầu trong SUBMISSION.md trước nộp; origin hiện trỏ repo cá nhân bạn đã cung cấp.
+
+6. SWEEP TẬP A
+python scripts/pp_sweep.py --data "$DataVF" --frames d14_2A202603129/frames_A.txt --gt d14_2A202603129/ref_A.json --grid score_thr=0.1,0.2,0.3,0.4,0.5 --grid min_points=0,5,10 --out d14_2A202603129/sweep.csv
+Đọc best_config.json, top 10 và leave-one-out. Điền mục 2 báo cáo.
+Chi phí = 0.3*xóa + 1.0*thêm + 0.5*sửa; không phải số giờ tiết kiệm.
+
+7. PRE-LABEL B, ĐƯA LÊN CVAT VÀ SỬA ĐỦ 12 FRAME
+python scripts/pp_prelabel.py --data "$DataVF" --frames d14_2A202603129/frames_B.txt --config d14_2A202603129/best_config.json --out d14_2A202603129/pred_B.json
+python scripts/vf_cvat.py prelabel --student "$Student" --task B --data "$DataVF" --boxes d14_2A202603129/pred_B.json --host "$CvatHost" --user "$CvatUser"
+Mở D14-2A202603129-B. Sửa từng frame như tập A, đủ 12 frame, rồi Save.
+
+8. SO SÁNH TẬP A
+python scripts/pp_compare.py --data "$DataVF" --frames d14_2A202603129/frames_A.txt --gt d14_2A202603129/ref_A.json --tuned d14_2A202603129/best_config.json --out d14_2A202603129/compare
+Chọn một ảnh compare, thay đường dẫn <frame> trong mục 3 báo cáo.
+Tự giải thích dự đoán mục 1 khớp hay lệch kết quả dựa trên số đo.
+
+9. XUẤT B VÀ NỘP BÀI
+python scripts/vf_cvat.py reference --student "$Student" --task B --host "$CvatHost" --user "$CvatUser"
+Chờ thông báo Đã ghi, xử lý lỗi nếu có rồi mới đo:
+python scripts/pp_prelabel.py --data "$DataVF" --frames d14_2A202603129/frames_B.txt --config d14_2A202603129/best_config.json --gt d14_2A202603129/ref_B.json
+Điền mục 4 và 5 báo cáo; kiểm checklist SUBMISSION.md.
+git status --short
+git add d14_2A202603129 report
+git commit -m 'Day14: bai nop'
+git push -u origin main
+git rev-parse HEAD
+Nộp link commit có SHA trên LMS, không chỉ link trang chủ repo.
+Không commit Data-VF, third_party, .env, mật khẩu hay SEED gốc.
+Hạn nộp theo đề: 12:00 trưa ngày sau buổi lab (GMT+7); xác nhận ngày lab trên LMS.

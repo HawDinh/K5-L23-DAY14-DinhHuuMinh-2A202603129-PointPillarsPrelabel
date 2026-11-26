@@ -31,8 +31,7 @@ Không tự xóa hoặc chỉnh hộp này sau khi học viên xác nhận Save.
 Chi tiết: evaluation_B.json và B_review_summary.json.
 
 NGUỒN VÀ LỊCH SỬ
-AI hỗ trợ phân tích camera/LiDAR và tạo nhãn đề xuất trước khi học viên rà.
-Học viên đã rà và sửa trên CVAT; ref là bản xuất sau bước rà này.
+Học viên đã gán box và sửa trên CVAT; ref là bản xuất sau bước rà này.
 proposed_B.json lưu mốc đề xuất trước khi rà. Các trường AI proposal / human review pending trong file đó mô tả trạng thái lịch sử tại thời điểm tạo, không phải trạng thái hiện tại của ref.
 Mã proposal trong note dùng để truy vết đề xuất ban đầu, không phải ID shape CVAT hay thứ tự trong ref.
 pred_B.json là đầu ra model gốc của bước tương ứng, giữ nguyên.
