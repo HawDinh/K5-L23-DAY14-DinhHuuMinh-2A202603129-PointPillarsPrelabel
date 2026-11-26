@@ -32,7 +32,7 @@ Chi tiết: evaluation_B.json và B_review_summary.json.
 
 NGUỒN VÀ LỊCH SỬ
 Học viên đã gán box và sửa trên CVAT; ref là bản xuất sau bước rà này.
-proposed_B.json lưu mốc đề xuất trước khi rà. Các trường AI proposal / human review pending trong file đó mô tả trạng thái lịch sử tại thời điểm tạo, không phải trạng thái hiện tại của ref.
+proposed_B.json lưu bản nhãn thủ công trước khi rà soát. ref_B.json lưu nhãn cuối được xuất từ CVAT sau khi đã kiểm tra, chỉnh sửa và Save.
 Mã proposal trong note dùng để truy vết đề xuất ban đầu, không phải ID shape CVAT hay thứ tự trong ref.
 pred_B.json là đầu ra model gốc của bước tương ứng, giữ nguyên.
 Không dùng nhãn Labels-VF của coach.
