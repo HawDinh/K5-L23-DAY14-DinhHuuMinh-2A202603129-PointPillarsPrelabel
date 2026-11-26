@@ -9,3 +9,7 @@ __pycache__/
 .env
 Data-VF/
 data-VF/
+
+# Optional proposal builders kept only on this machine
+/scripts/build_day14_proposals.py
+/scripts/build_day14_B_proposals.py
